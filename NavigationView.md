@@ -6,7 +6,7 @@ NavigationDrawerのメニューを簡単に実装できるView
 その場合は今までどおりListView使って実装するのが良さそう
 
 ## activityのレイアウト
-```activity_main.xml
+```xml
 <android.support.v4.widget.DrawerLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -37,7 +37,7 @@ NavigationDrawerのメニューを簡単に実装できるView
 ## ナビゲーション用のメニュー
 ActionBar等のメニューと同様
 
-```menu_main_drawer.xml
+```xml
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <group android:checkableBehavior="single">
         <item
@@ -56,7 +56,7 @@ ActionBar等のメニューと同様
 ## ナビゲーションのヘッダーのレイアウト
 とりあえず簡単に
 
-```layout_main_navigation_header.xml
+```xml
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="200dp"
@@ -72,7 +72,7 @@ ActionBar等のメニューと同様
 ```
 
 ## Activityの実装
-```MainActivity.java
+```java
 public class MainActivity extends AppCompatActivity {
 
     @Override
