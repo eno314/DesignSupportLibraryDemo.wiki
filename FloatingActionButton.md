@@ -23,5 +23,3 @@
 
 Androidのバージョンが4.1以下だと、何故かボタンが四角になる。。。
 → `app:borderWidth="0dp"` の属性を追加したら治った
-
-![floating_action_button_4_2.png](https://qiita-image-store.s3.amazonaws.com/0/58100/13b6ea3f-8742-ad17-6405-5be1f933a23d.png)
