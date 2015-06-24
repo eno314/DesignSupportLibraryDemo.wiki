@@ -5,7 +5,7 @@
 ## レイアウトファイルの作成
 サンプルではfragmentの中で使ってみた
 
-```fragment_tab_layout.xml
+```xml
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -33,7 +33,7 @@
     * fixed : タブが画面内に収まるように横幅を自動で調整してくれる
 
 ## Fragmentの実装
-```TabLayoutFragment.java
+```java
 public class TabLayoutFragment extends Fragment {
 
     ...
