@@ -80,8 +80,110 @@ public class TabLayoutFragment extends Fragment {
 ```
 
 ## ViewPagerを使いたい場合
-viewPagerを使いたい場合は、通常通りViewPagerを使う準備をして、
+viewPagerを使いたい場合は、通常通りViewPagerを使う準備をして、  
+`tabLayout.setupWithViewPager(viewPager);` を呼べばおっけ
 
-`tabLayout.setupWithViewPager(viewPager);`
+注意としては、`setupWithViewPager` と `setOnTabSelectedListener` は共存できない
 
-を呼ぶだけ
+```xml
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <android.support.design.widget.TabLayout
+        android:id="@+id/tab_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:tabIndicatorColor="@android:color/holo_red_light"
+        app:tabIndicatorHeight="6dp"
+        app:tabMinWidth="72dp"
+        app:tabMode="scrollable" />
+
+    <android.support.v4.view.ViewPager
+        android:id="@+id/tab_layout_pager"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+</LinearLayout>
+```
+
+```java
+public class TabLayoutFragment extends Fragment {
+
+    @Override
+    public View onCreateView(LayoutInflater inflater, ViewGroup container,
+                             Bundle savedInstanceState) {
+        final View view = inflater.inflate(R.layout.fragment_tab_layout, container, false);
+
+        final ViewPager viewPager = (ViewPager) view.findViewById(R.id.tab_layout_pager);
+        viewPager.setAdapter(new TabDemoFragmentPagerAdapter(getFragmentManager()));
+
+        final TabLayout tabLayout = (TabLayout) view.findViewById(R.id.tab_layout);
+        tabLayout.setupWithViewPager(viewPager);
+
+        return view;
+    }
+
+    public static TabLayoutFragment newInstance() {
+        final TabLayoutFragment fragment = new TabLayoutFragment();
+
+        return fragment;
+    }
+}
+```
+
+```java
+public class TabDemoFragmentPagerAdapter extends FragmentPagerAdapter {
+
+    private static final String[] TAB_LIST = {"TAB 1", "TAB 2", "TAB 3", "TAB 4", "TAB 5", "TAB 6"};
+
+    public TabDemoFragmentPagerAdapter(FragmentManager fm) {
+        super(fm);
+    }
+
+    @Override
+    public Fragment getItem(int position) {
+        return TabDemoContentFragment.newInstance(TAB_LIST[position]);
+    }
+
+    @Override
+    public int getCount() {
+        return TAB_LIST.length;
+    }
+
+    @Override
+    public CharSequence getPageTitle(int position) {
+        return TAB_LIST[position];
+    }
+}
+```
+
+```java
+public class TabDemoContentFragment extends Fragment {
+
+    private static final String ARGUMENT_TAB_NAME = "ARGUMENT_TAB_NAME";
+
+    @Override
+    public View onCreateView(LayoutInflater inflater, ViewGroup container,
+                             Bundle savedInstanceState) {
+        final View view = inflater.inflate(R.layout.fragment_tab_demo_content, container, false);
+
+        ((TextView) view.findViewById(R.id.tab_demo_content_text))
+                .setText(getArguments().getString(ARGUMENT_TAB_NAME));
+
+        return view;
+    }
+
+    public static TabDemoContentFragment newInstance(String tabName) {
+        final Bundle args = new Bundle();
+        args.putString(ARGUMENT_TAB_NAME, tabName);
+
+        final TabDemoContentFragment fragment = new TabDemoContentFragment();
+        fragment.setArguments(args);
+
+        return fragment;
+    }
+}
+```
