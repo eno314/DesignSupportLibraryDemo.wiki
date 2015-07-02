@@ -1,5 +1,5 @@
 # [TextInputLayout](http://developer.android.com/reference/android/support/design/widget/TextInputLayout.html)
-下記のようにTextInputLayoutの中にEditTextを書いてあげると、
+下記のようにTextInputLayoutの中にEditTextを書いてあげると、  
 EditTextにフォーカスが当たった際にhintの属性に指定したテキストが、EditTextの上部にラベルとして表示される
 
 ```xml
@@ -49,9 +49,9 @@ final TextInputLayout textInputLayout1 = (TextInputLayout) findViewById(R.id.tex
 textInputLayout1.setError("ERROR 1");
 ```
 
-この時、`app:errorEnabled` に true を指定していると、EditTextの下部に予めエラー表示分のマージンをとってくれる
+この時、`app:errorEnabled` に true を指定していると、EditTextの下部に予めエラー表示分のマージンをとってくれる  
 false を指定した場合は、エラー表示時にレイアウトを調整してくれる
 
-エラーメッセージを消す場合は、`setError(null)`で行う
-ただ、これだけだとレイアウトの調整をしてくれない
+エラーメッセージを消す場合は、`setError(null)`で行う  
+ただ、これだけだとレイアウトの調整をしてくれない  
 エラーメッセージ分のレイアウトを詰める場合は`setErrorEnabled(false)`を呼ぶ必要あり
